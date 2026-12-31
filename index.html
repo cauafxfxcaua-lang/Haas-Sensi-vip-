@@ -16,6 +16,7 @@
 </head>
 <body><main><img src="icon-192.png" alt="HAAS SENSI"><h1>HAAS <span>SENSI</span></h1><p>Ative seu acesso VIP para continuar.</p><form id="form"><label for="c">Sua key de acesso</label><input id="c" placeholder="Digite sua key" autocomplete="off" autocapitalize="characters" spellcheck="false" required><button id="go" type="submit">ATIVAR ACESSO</button></form><div id="m" role="status" aria-live="polite"></div><small>A key fica salva neste aparelho. Uma conexão à internet é necessária para validar o acesso.</small></main>
 <script>
+(()=>{
 const API="https://haas-sensi-api.haaszinff.workers.dev";
 const $=id=>document.getElementById(id);
 function msg(text,ok=false){$("m").textContent=text;$("m").className=ok?"ok":"";}
@@ -31,4 +32,5 @@ const errors={invalid:"Key inválida. Confira e tente de novo.",used:"Esta key j
 $("form").addEventListener("submit",e=>{e.preventDefault();const c=$("c").value.trim();if(c)activate(c);});
 try{ls("haas-key",null);const saved=ls("haas-code");if(saved){$("c").value=saved;activate(saved);}}catch(e){msg("Ative o armazenamento local para utilizar a key.");}
 if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).catch(()=>{});}
+})();
 </script></body></html>
